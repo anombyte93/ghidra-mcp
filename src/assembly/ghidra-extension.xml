@@ -19,15 +19,7 @@
             </includes>
             <outputDirectory>GhidraMCP</outputDirectory>
         </fileSet>
-        <!-- 2) Copy Module.manifest from source (not filtered) -->
-        <fileSet>
-            <directory>src/main/resources</directory>
-            <includes>
-                <include>Module.manifest</include>
-            </includes>
-            <outputDirectory>GhidraMCP</outputDirectory>
-        </fileSet>
-        <!-- 3) Copy your built plugin JAR into GhidraMCP/lib -->
+        <!-- 2) Copy your built plugin JAR into GhidraMCP/lib -->
         <fileSet>
             <directory>${project.build.directory}</directory>
             <includes>

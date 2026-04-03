@@ -886,6 +886,7 @@ fi
 # Extract the ZIP to extensions directory
 if ! $DRY_RUN; then
     unzip -q -o "$artifact_path" -d "$user_extensions_dir"
+    rm -f "${user_extensions_dir}/GhidraMCP/Module.manifest"
     log_success "Installed: $(basename "$artifact_path") → ${user_extensions_dir}/GhidraMCP/"
 else
     log_info "[DRY RUN] Would extract: $(basename "$artifact_path") → ${user_extensions_dir}/"
@@ -936,6 +937,7 @@ if [[ -d "$ghidra_ext_dir" ]] || test_write_access "$(dirname "$ghidra_ext_dir")
             # Remove existing GhidraMCP archives
             rm -f "${ghidra_ext_dir}"/GhidraMCP*.zip 2>/dev/null || true
             cp "$artifact_path" "$ghidra_ext_dir/"
+            rm -f "${GHIDRA_PATH}/Ghidra/Extensions/GhidraMCP/Module.manifest" 2>/dev/null || true
             log_success "Also installed ZIP to Ghidra directory: $ghidra_ext_dir/"
         fi
     fi
