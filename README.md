@@ -311,250 +311,86 @@ curl http://127.0.0.1:8089/get_version
 
 ## 🛠️ API Reference
 
-### Core Operations
-- `check_connection` - Verify MCP connectivity
-- `get_metadata` - Program metadata and info
-- `get_version` - Server version information
-- `get_function_count` - Return total function count for a program
-- `get_entry_points` - Binary entry points discovery
-- `get_current_address` - Get cursor address (GUI only)
-- `get_current_function` - Get function at cursor (GUI only)
-- `get_current_selection` - Get current selection context (address + function)
-- `read_memory` - Read raw bytes from memory
-- `save_program` - Save the current program
-- `exit_ghidra` - Save and exit Ghidra gracefully
+This project exposes a large MCP surface, but most users only need a few categories to get started.
 
-### Function Analysis
-- `list_functions` - List all functions (paginated)
-- `list_functions_enhanced` - List with isThunk/isExternal flags
-- `list_classes` - List namespace/class names (paginated)
-- `search_functions_enhanced` - Advanced function search with filters
-- `decompile_function` - Decompile function to C pseudocode
-- `force_decompile` - Force fresh decompilation (bypass cache)
-- `batch_decompile` - Batch decompile multiple functions
-- `get_function_callers` - Get function callers
-- `get_function_callees` - Get function callees
-- `get_function_call_graph` - Function relationship graph
-- `get_full_call_graph` - Complete call graph for program
-- `get_function_signature` - Get function prototype string
-- `get_function_hash` - SHA-256 hash of normalized function opcodes
-- `get_bulk_function_hashes` - Paginated bulk hashing with filter
-- `get_function_jump_targets` - Get jump target addresses from disassembly
-- `get_function_metrics` - Get complexity metrics for a function
-- `get_function_xrefs` - Get function cross-references
-- `analyze_function_complete` - Comprehensive function analysis
-- `analyze_function_completeness` - Documentation completeness score
-- `batch_analyze_completeness` - Batch completeness analysis for multiple functions
-- `find_similar_functions_fuzzy` - Fuzzy similarity matching
-- `bulk_fuzzy_match` - Bulk fuzzy match across all functions
-- `diff_functions` - Diff two functions side by side
-- `validate_function_prototype` - Validate a function prototype string
-- `can_rename_at_address` - Check if address can be renamed
-- `delete_function` - Delete function at address
+### Common Tool Categories
 
-### Memory & Data
-- `list_segments` - Memory segments and layout
-- `list_data_items` - List defined data labels and values (paginated)
-- `list_data_items_by_xrefs` - Data items sorted by xref count
-- `get_function_by_address` - Function at address
-- `disassemble_function` - Disassembly listing
-- `disassemble_bytes` - Raw byte disassembly
-- `get_xrefs_to` - Cross-references to address
-- `get_xrefs_from` - Cross-references from address
-- `get_bulk_xrefs` - Bulk cross-reference lookup
-- `analyze_data_region` - Analyze memory region structure
-- `inspect_memory_content` - View raw memory content
-- `detect_array_bounds` - Detect array boundaries
-- `search_byte_patterns` - Search for byte patterns
-- `create_memory_block` - Create a new memory block
+- connection and metadata
+  - `check_connection`
+  - `get_version`
+  - `get_metadata`
+  - `get_entry_points`
+- function analysis
+  - `list_functions`
+  - `decompile_function`
+  - `get_function_call_graph`
+  - `get_function_signature`
+  - `analyze_function_completeness`
+  - `diff_functions`
+- data, memory, and xrefs
+  - `read_memory`
+  - `disassemble_function`
+  - `get_xrefs_to`
+  - `search_byte_patterns`
+  - `analyze_data_region`
+- renaming, typing, and comments
+  - `rename_function_by_address`
+  - `rename_variables`
+  - `set_function_prototype`
+  - `set_local_variable_type`
+  - `set_plate_comment`
+  - `batch_set_comments`
+- types and structures
+  - `create_struct`
+  - `modify_struct_field`
+  - `create_enum`
+  - `apply_data_type`
+  - `import_data_types`
+- scripts and automation
+  - `run_script`
+  - `run_ghidra_script`
+  - `run_script_inline`
+  - `save_ghidra_script`
+- projects and multi-program workflows
+  - `open_program`
+  - `list_open_programs`
+  - `switch_program`
+  - `create_project`
+  - `list_project_files`
+- Ghidra Server workflows
+  - `connect_server`
+  - `list_repositories`
+  - `checkout_file`
+  - `checkin_file`
+  - `get_version_history`
 
-### Cross-Binary Documentation
-- `get_function_documentation` - Export complete function documentation
-- `apply_function_documentation` - Import documentation to target function
-- `compare_programs_documentation` - Compare documentation between programs
-- `build_function_hash_index` - Build persistent JSON index
-- `lookup_function_by_hash` - Find matching functions in index
-- `propagate_documentation` - Apply docs to all matching instances
+### Where To Find The Full Tool List
 
-### Data Types & Structures
-- `list_data_types` - Available data types
-- `search_data_types` - Search for data types
-- `get_data_type_size` - Get byte size of a data type
-- `get_valid_data_types` - Get list of valid Ghidra builtin types
-- `get_struct_layout` - Get detailed field layout of a structure
-- `validate_data_type` - Validate data type syntax
-- `validate_data_type_exists` - Check if a data type exists
-- `create_struct` - Create custom structure
-- `add_struct_field` - Add field to structure
-- `modify_struct_field` - Modify existing field
-- `remove_struct_field` - Remove field from structure
-- `create_enum` - Create enumeration
-- `get_enum_values` - Get enumeration values
-- `create_array_type` - Create array data type
-- `create_typedef` - Create typedef alias
-- `create_union` - Create union data type
-- `create_pointer_type` - Create pointer data type
-- `clone_data_type` - Clone a data type with a new name
-- `apply_data_type` - Apply type to address
-- `delete_data_type` - Delete a data type
-- `consolidate_duplicate_types` - Merge duplicate types
-- `suggest_field_names` - AI-assisted field name suggestions for a structure
-- `create_data_type_category` - Create a category folder in the type manager
-- `move_data_type_to_category` - Move a type to a different category
-- `list_data_type_categories` - List all data type categories
-- `import_data_types` - Import types from a GDT/header file
-
-### Symbols & Labels
-- `list_imports` - Imported symbols and libraries
-- `list_exports` - Exported symbols and functions
-- `list_external_locations` - External location references
-- `get_external_location` - Specific external location detail
-- `list_strings` - Extracted strings with analysis
-- `search_memory_strings` - Search strings by regex/substring pattern
-- `list_namespaces` - Available namespaces
-- `list_globals` - Global variables
-- `create_label` - Create label at address
-- `batch_create_labels` - Bulk label creation
-- `delete_label` - Delete label at address
-- `batch_delete_labels` - Bulk label deletion
-- `rename_label` - Rename existing label
-- `rename_or_label` - Rename or create label
-
-### Renaming & Documentation
-- `rename_function` - Rename function by name
-- `rename_function_by_address` - Rename function by address
-- `rename_data` - Rename data item
-- `rename_variables` - Rename function variables
-- `rename_global_variable` - Rename global variable
-- `rename_external_location` - Rename external reference
-- `batch_rename_function_components` - Bulk renaming
-- `set_decompiler_comment` - Set decompiler comment
-- `set_disassembly_comment` - Set disassembly comment
-- `set_plate_comment` - Set function plate comment
-- `get_plate_comment` - Get function plate comment
-- `batch_set_comments` - Bulk comment setting
-- `clear_function_comments` - Clear all comments for a function
-- `list_bookmarks` - List all bookmarks
-- `set_bookmark` - Create or update a bookmark
-- `delete_bookmark` - Delete a bookmark
-
-### Type System
-- `set_function_prototype` - Set function signature
-- `set_local_variable_type` - Set variable type
-- `set_parameter_type` - Set parameter type
-- `batch_set_variable_types` - Bulk type setting
-- `set_variable_storage` - Control variable storage location
-- `set_function_no_return` - Mark function as non-returning
-- `clear_instruction_flow_override` - Clear flow override on instruction
-- `list_calling_conventions` - Available calling conventions
-- `get_function_variables` - Get all function variables
-- `get_function_labels` - Get labels in function
-
-### Ghidra Script Management
-- `list_scripts` - List available scripts
-- `run_script` - Run a script
-- `list_ghidra_scripts` - List custom Ghidra scripts
-- `save_ghidra_script` - Save new script
-- `get_ghidra_script` - Get script contents
-- `run_ghidra_script` - Execute Ghidra script by name
-- `run_script_inline` - Execute inline script code
-- `update_ghidra_script` - Update existing script
-- `delete_ghidra_script` - Delete script
-
-### Multi-Program Support
-- `list_open_programs` - List all open programs
-- `get_current_program_info` - Current program details
-- `switch_program` - Switch active program
-- `list_project_files` - List project files
-- `open_program` - Open program from project
-
-### Project Lifecycle
-- `create_project` - Create a new Ghidra project
-- `open_project` - Open an existing project
-- `close_project` - Close the current project
-- `delete_project` - Delete a project
-- `list_projects` - List Ghidra projects in a directory
-
-### Project Organization
-- `create_folder` - Create a folder in the project tree
-- `move_file` - Move a domain file to another folder
-- `move_folder` - Move a folder to another location
-- `delete_file` - Delete a domain file from the project
-
-### Analysis Tools
-- `find_next_undefined_function` - Find undefined functions
-- `find_undocumented_by_string` - Find functions by string reference
-- `batch_string_anchor_report` - String anchor analysis
-- `get_assembly_context` - Get assembly context
-- `analyze_struct_field_usage` - Analyze structure field access
-- `get_field_access_context` - Get field access patterns
-- `create_function` - Create function at address
-- `analyze_control_flow` - Cyclomatic complexity and loop detection
-- `analyze_call_graph` - Build function call graph
-- `analyze_api_call_chains` - Detect API call threat patterns
-- `detect_malware_behaviors` - Detect malware behavior categories
-- `find_anti_analysis_techniques` - Find anti-analysis techniques
-- `find_dead_code` - Detect unreachable code
-- `extract_iocs_with_context` - Extract IOCs from strings
-- `apply_data_classification` - Apply data classification to addresses
-
-### Analysis Control
-- `list_analyzers` - List all available Ghidra analyzers
-- `configure_analyzer` - Enable/disable or configure an analyzer
-- `run_analysis` - Trigger Ghidra auto-analysis programmatically
-
-### Server Connection (Ghidra Server)
-- `connect_server` - Connect to a Ghidra Server
-- `disconnect_server` - Disconnect from Ghidra Server
-- `server_status` - Check server connection status
-- `list_repositories` - List repositories on the server
-- `create_repository` - Create a new repository
-- `list_repository_files` - List files in a server repository folder
-- `get_repository_file` - Get metadata for a file in a server repository
-
-### Version Control
-- `checkout_file` - Check out a file from version control
-- `checkin_file` - Check in a file with a comment
-- `undo_checkout` - Undo a checkout without committing
-- `add_to_version_control` - Add a file to version control
-
-### Version History
-- `get_version_history` - Get full version history for a file
-- `get_checkouts` - Get active checkout status
-
-### Admin
-- `terminate_checkout` - Forcibly terminate a user's checkout
-- `list_server_users` - List all users on the Ghidra Server
-- `set_user_permissions` - Set a user's repository access level
-
-### Knowledge Database (bridge-only, requires PostgreSQL)
-- `store_function_knowledge` - Store documented function data to knowledge DB
-- `query_knowledge_context` - Search documented functions by keyword (ILIKE + tsvector)
-- `store_ordinal_mapping` - Store ordinal-to-name mapping per binary version
-- `get_ordinal_mapping` - Look up known ordinal name by binary, version, ordinal
-- `export_system_knowledge` - Export documented functions as markdown by game system
-
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+- `GET /mcp/schema` on the Ghidra-side server returns the machine-readable tool schema used by the bridge
+- [tests/endpoints.json](tests/endpoints.json) contains the endpoint catalog used by tests
+- [CHANGELOG.md](CHANGELOG.md) tracks additions and changes across releases
 
 ## 🏗️ Architecture
 
 ```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   AI/Automation │◄──►│   MCP Bridge    │◄──►│  Ghidra Plugin  │
-│     Tools       │    │ (bridge_mcp_    │    │ (GhidraMCP.jar) │
-│  (Claude, etc.) │    │  ghidra.py)     │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-        │                       │                       │
-   MCP Protocol            HTTP REST              Ghidra API
-   (stdio/SSE)          (localhost:8089)      (Program, Listing)
+┌───────────────┐    MCP stdio / SSE    ┌────────────────────┐    HTTP    ┌────────────────────────┐
+│ MCP Client    │ ◄───────────────────► │ bridge_mcp_ghidra  │ ◄────────► │ Ghidra plugin or       │
+│ Claude/Codex  │                       │ Python bridge       │            │ headless server        │
+└───────────────┘                       └────────────────────┘            └────────────────────────┘
 ```
 
 ### Components
 
-- **bridge_mcp_ghidra.py** — Python MCP server that translates MCP protocol to HTTP calls and dynamically registers most tools from the Ghidra-side schema
-- **GhidraMCP.jar** — Ghidra plugin that exposes analysis capabilities via HTTP (176 GUI endpoints)
-- **GhidraMCPHeadlessServer** — Standalone headless server for automation without the GUI
-- **ghidra_scripts/** — Collection of automation scripts for common tasks
+- **`bridge_mcp_ghidra.py`** — MCP bridge process. It speaks MCP to your client and HTTP to Ghidra.
+- **`GhidraMCP.jar`** — GUI plugin for use inside CodeBrowser.
+- **`GhidraMCPHeadlessServer`** — headless entry point for automation, CI, and container workflows.
+- **`ghidra_scripts/`** — helper scripts for repeatable tasks and analysis workflows.
+
+### Design Notes
+
+- most bridge tools are registered dynamically from the Ghidra-side schema instead of being hardcoded one by one
+- GUI and headless modes share most of the core service layer
+- the split between MCP bridge and Ghidra-side HTTP server keeps the client side simple and the Ghidra side close to native APIs
 
 ## 🔧 Development
 
@@ -570,7 +406,7 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 .\bump-version.ps1 -New X.Y.Z
 ```
 
-### Script Command Reference
+### Setup Script Reference
 
 Primary actions (choose one):
 - `-Deploy` (default): auto-setup prereqs, build, deploy
@@ -633,7 +469,7 @@ ghidra-mcp/
 └── .github/workflows/      # CI/CD pipelines
 ```
 
-### Library Dependencies
+### Build Notes
 
 Ghidra JARs must be installed into your local Maven repository (`~/.m2/repository`) before compilation.
 This is a one-time setup per machine, and again when your Ghidra version changes.
@@ -646,7 +482,7 @@ The tool enforces version consistency between:
 
 If these do not match, deployment fails fast with a clear error.
 
-### Troubleshooting: Version Mismatch
+### Version Mismatch
 
 If you see a version mismatch error, align all three values:
 1. `pom.xml` → `ghidra.version`
@@ -667,25 +503,6 @@ Then rerun:
 .\ghidra-mcp-setup.ps1 -SetupDeps -GhidraPath "C:\path\to\ghidra_12.0.3_PUBLIC" -GhidraVersion "12.0.3"
 ```
 
-**Required Libraries (14 JARs, ~37MB):**
-
-| Library | Source Path | Purpose |
-|---------|------------|---------|
-| **Base.jar** | `Features/Base/lib/` | Core Ghidra functionality |
-| **Decompiler.jar** | `Features/Decompiler/lib/` | Decompilation engine |
-| **PDB.jar** | `Features/PDB/lib/` | Microsoft PDB symbol support |
-| **FunctionID.jar** | `Features/FunctionID/lib/` | Function identification |
-| **SoftwareModeling.jar** | `Framework/SoftwareModeling/lib/` | Program model API |
-| **Project.jar** | `Framework/Project/lib/` | Project management |
-| **Docking.jar** | `Framework/Docking/lib/` | UI docking framework |
-| **Generic.jar** | `Framework/Generic/lib/` | Generic utilities |
-| **Utility.jar** | `Framework/Utility/lib/` | Core utilities |
-| **Gui.jar** | `Framework/Gui/lib/` | GUI components |
-| **FileSystem.jar** | `Framework/FileSystem/lib/` | File system support |
-| **Graph.jar** | `Framework/Graph/lib/` | Graph/call graph analysis |
-| **DB.jar** | `Framework/DB/lib/` | Database operations |
-| **Emulation.jar** | `Framework/Emulation/lib/` | P-code emulation |
-
 > **Note**: Libraries are NOT included in the repository (see `.gitignore`). You must install them from your Ghidra installation before building.
 
 > **Script roles**:
@@ -693,11 +510,11 @@ Then rerun:
 > - default `-Deploy` behavior: auto-setup prerequisites, then build and deploy
 > - use `-NoAutoPrereqs` for strict/manual prerequisite management
 
-### Development Features
-- **Automated Deployment**: Version-aware deployment script
-- **Batch Operations**: Reduces API calls by 93%
-- **Atomic Transactions**: All-or-nothing semantics
-- **Comprehensive Logging**: Debug and trace capabilities
+### Development Priorities
+- version-aware build and deploy scripts
+- shared service layer between GUI and headless modes
+- batch operations to reduce round trips during agent-driven workflows
+- enough logging to debug bridge-side and Ghidra-side failures
 
 ## 📚 Documentation
 
@@ -722,7 +539,7 @@ Then rerun:
 
 ## 🐳 Headless Server (Docker)
 
-GhidraMCP includes a headless server mode for automated analysis without the Ghidra GUI.
+This project includes a headless server mode for automated analysis without the Ghidra GUI.
 
 ### Quick Start with Docker
 
@@ -802,16 +619,13 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 | **MCP Tools** | ~190 tools available through the bridge |
 | **GUI Endpoints** | 175 (GhidraMCPPlugin) |
 | **Headless Endpoints** | 183 (GhidraMCPHeadlessServer) |
-| **Compilation** | ✅ 100% success |
+| **Compilation** | Passing |
 | **Batch Efficiency** | 93% API call reduction |
 | **AI Workflows** | 7 proven documentation workflows |
 | **Ghidra Scripts** | Automation scripts included |
 | **Documentation** | Comprehensive with AI prompts |
 
 See [CHANGELOG.md](CHANGELOG.md) for version history and release notes.
-
-
-## 🙏 Acknowledgments
 ## 👥 Contributors
 
 This project has benefited from the work of dedicated contributors:
@@ -823,6 +637,8 @@ This project has benefited from the work of dedicated contributors:
 - Script execution improvements and bug fixes (#12)
 - New API endpoints: `save_program`, `exit_ghidra`, `delete_function`, `create_memory_block`, `run_script_inline` (#11)
 - Architectural vision: annotation-driven design, UDS transport, Python bridge optimization proposals
+
+## 🙏 Acknowledgments
 
 
 - **Ghidra Team** - For the incredible reverse engineering platform
@@ -836,6 +652,4 @@ This project has benefited from the work of dedicated contributors:
 - [re-universe](https://github.com/bethington/re-universe) — Ghidra BSim PostgreSQL platform for large-scale binary similarity analysis. Pairs perfectly with GhidraMCP for AI-driven reverse engineering workflows.
 - [cheat-engine-server-python](https://github.com/bethington/cheat-engine-server-python) — MCP server for dynamic memory analysis and debugging.
 
----
-
-**Ready for production deployment with enterprise-grade reliability and comprehensive binary analysis capabilities.**
+Ready for production deployment in serious reverse-engineering workflows.
