@@ -5,53 +5,85 @@
 [![Ghidra Version](https://img.shields.io/badge/Ghidra-12.0.3-green.svg)](https://ghidra-sre.org/)
 [![Version](https://img.shields.io/badge/Version-4.3.0-brightgreen.svg)](CHANGELOG.md)
 
-> If you find this useful, please ⭐ star the repo — it helps others discover it!
+> If you find this useful, please star the repo.
 
-A production-ready Model Context Protocol (MCP) server that bridges Ghidra's powerful reverse engineering capabilities with modern AI tools and automation frameworks. **193 MCP tools**, battle-tested AI workflows, and the most comprehensive Ghidra-MCP integration available.
+Ghidra MCP connects Ghidra to AI agents, editor integrations, and automation through the Model Context Protocol. It is built for real reverse-engineering work: inspecting programs, decompiling functions, renaming and typing symbols, writing comments, running scripts, and moving analysis forward from an MCP client instead of bouncing between copy/paste prompts.
 
-## Why Ghidra MCP?
+This project is a good fit if you want:
+- a Ghidra plugin and bridge that support both interactive RE sessions and headless automation
+- broad write access, not just read-only inspection
+- multi-program and Ghidra Server workflows
+- repeatable AI-assisted documentation and triage workflows for real binaries
 
-Most Ghidra MCP implementations give you a handful of read-only tools and call it a day. This project is different — it was built by a reverse engineer who uses it daily on real binaries, not as a demo.
+## Why Use It
 
-- **193 MCP tools** — 3x more than any competing implementation. Not just read operations — full write access for renaming, typing, commenting, structure creation, and script execution.
-- **Battle-tested AI workflows** — Proven documentation workflows (V5) refined across hundreds of functions. Includes step-by-step prompts, Hungarian notation reference, batch processing guides, and orphaned code discovery.
-- **Production-grade reliability** — Atomic transactions, batch operations (93% API call reduction), configurable timeouts, and graceful error handling. No silent failures.
-- **Cross-binary documentation transfer** — SHA-256 function hash matching propagates documentation across binary versions automatically. Document once, apply everywhere.
-- **Full Ghidra Server integration** — Connect to shared Ghidra servers, manage repositories, version control, checkout/checkin workflows, and multi-user collaboration.
-- **Headless and GUI modes** — Run with or without the Ghidra GUI. Docker-ready for CI/CD pipelines and automated analysis at scale.
+Most Ghidra MCP projects focus on one narrow path:
+- headless-only automation
+- a lightweight embedded server with a small tool surface
+- an experimental AI integration for demos
 
-## 🌟 Features
+This project aims to cover the full working reverse-engineering loop:
+- inspect code and data
+- rename, type, and comment what you learn
+- run scripts and batch operations
+- compare or document across versions
+- do it either from the GUI or in headless/server-driven environments
 
-### Core MCP Integration
-- **Full MCP Compatibility** — Complete implementation of Model Context Protocol
-- **193 MCP Tools** — Comprehensive API surface covering every aspect of binary analysis
-- **Production-Ready Reliability** — Atomic transactions, batch operations, configurable timeouts
-- **Real-time Analysis** — Live integration with Ghidra's analysis engine
+In practical terms, that means:
+- broad tool coverage across analysis, typing, labeling, comments, scripts, projects, and server workflows
+- both GUI and headless modes
+- batch operations and transaction semantics for safer large edits
+- workflows and prompts shaped by repeated use on real targets rather than a toy crackme-only setup
 
-### Binary Analysis Capabilities
-- **Function Analysis** — Decompilation, call graphs, cross-references, completeness scoring
-- **Data Structure Discovery** — Struct/union/enum creation with field analysis and naming suggestions
-- **String Extraction** — Regex search, quality filtering, and string-anchored function discovery
-- **Import/Export Analysis** — Symbol tables, external locations, ordinal import resolution
-- **Memory & Data Inspection** — Raw memory reads, byte pattern search, array boundary detection
-- **Cross-Binary Documentation** — Function hash matching and documentation propagation across versions
+## How It Compares
 
-### AI-Powered Reverse Engineering Workflows
-- **Function Documentation Workflow V5** — 7-step process for complete function documentation with Hungarian notation, type auditing, and automated verification scoring
-- **Batch Documentation** — Parallel subagent dispatch for documenting multiple functions simultaneously
-- **Orphaned Code Discovery** — Automated scanner finds undiscovered functions in gaps between known code
-- **Data Type Investigation** — Systematic workflows for structure discovery and field analysis
-- **Cross-Version Matching** — Hash-based function matching across different binary versions
+There are several good Ghidra MCP projects now, but they optimize for different things.
 
-### Development & Automation
-- **Ghidra Script Management** — Create, run, update, and delete Ghidra scripts entirely via MCP
-- **Multi-Program Support** — Switch between and compare multiple open programs
-- **Batch Operations** — Bulk renaming, commenting, typing, and label management (93% fewer API calls)
-- **Headless Server** — Full analysis without Ghidra GUI — Docker and CI/CD ready
-- **Project & Version Control** — Create projects, manage files, Ghidra Server integration
-- **Analysis Control** — List, configure, and trigger Ghidra analyzers programmatically
+- `clearbluejar/pyghidra-mcp` is Python-first, headless-first, and especially strong for CLI automation, CI, containers, and project-wide scripted analysis.
+- `suidpit/ghidra-mcp` is a simpler embedded Ghidra server aimed at connecting AI tools to a live Ghidra session over SSE.
+- `jtang613/GhidrAssistMCP` is positioned as a smaller Ghidra extension with a built-in tool set for assistant integrations.
+- suite-style projects such as `sjkim1127/Reversecore_MCP` combine Ghidra with other reversing tools, which is useful when you want orchestration across multiple engines rather than deep Ghidra coverage alone.
+
+What this project emphasizes instead:
+- one repo that covers interactive GUI use, headless use, and Ghidra Server workflows
+- rich write operations, not only extraction and inspection
+- cross-binary documentation propagation and analysis workflows
+- a larger end-to-end surface for real RE sessions, including project management, scripts, types, comments, labels, imports/exports, and version control
+
+If you only want a Python-native headless server for automation pipelines, `pyghidra-mcp` may be the simpler choice. If you want Ghidra itself to be a deeply controllable MCP backend for day-to-day reversing, this project is the stronger fit.
+
+## Key Capabilities
+
+- approximately 190 MCP tools across the bridge, with dynamic tool registration from the Ghidra-side schema
+- GUI plugin and standalone headless server modes
+- function analysis, decompilation, xrefs, call graphs, and completeness scoring
+- struct/enum/union creation and type application
+- comments, labels, renaming, and variable typing
+- batch operations for lower round-trip cost during AI-driven sessions
+- Ghidra script management and inline script execution
+- multi-program support and Ghidra Server version-control operations
+- cross-binary documentation transfer via function hashing
+
+## Two-Minute Quickstart
+
+If you just want one successful end-to-end run:
+
+1. Clone the repo and deploy the extension.
+2. Start Ghidra and open a program in CodeBrowser.
+3. Enable the `GhidraMCP` plugin.
+4. Start the server from `Tools > GhidraMCP > Start MCP Server`.
+5. Start the bridge with `python bridge_mcp_ghidra.py`.
+6. Confirm the server is reachable with `curl http://127.0.0.1:8089/check_connection`.
+
+Once that works, point your MCP client at `bridge_mcp_ghidra.py` over stdio, or run the bridge in SSE mode for HTTP clients.
 
 ## 🚀 Quick Start
+
+### What You Get
+
+- a Python MCP bridge for your client
+- a Ghidra plugin or headless server exposing Ghidra functionality over HTTP
+- a workflow where your MCP client can inspect and modify analysis directly inside Ghidra
 
 ### Prerequisites
 
@@ -70,7 +102,7 @@ Most Ghidra MCP implementations give you a handful of read-only tools and call i
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/bethington/ghidra-mcp.git
+   git clone https://github.com/anombyte93/ghidra-mcp.git
    cd ghidra-mcp
    ```
 
@@ -115,7 +147,7 @@ Most Ghidra MCP implementations give you a handful of read-only tools and call i
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/bethington/ghidra-mcp.git
+   git clone https://github.com/anombyte93/ghidra-mcp.git
    cd ghidra-mcp
    ```
 
@@ -160,12 +192,12 @@ Most Ghidra MCP implementations give you a handful of read-only tools and call i
 
 ### Basic Usage
 
-#### Option 1: Stdio Transport (Recommended for AI tools)
+#### Option 1: Stdio Transport (recommended for local AI tools)
 ```bash
 python bridge_mcp_ghidra.py
 ```
 
-#### Option 2: SSE Transport (Web/HTTP clients)
+#### Option 2: SSE Transport (web or HTTP clients)
 ```bash
 python bridge_mcp_ghidra.py --transport sse --mcp-host 127.0.0.1 --mcp-port 8081
 ```
@@ -177,7 +209,7 @@ python bridge_mcp_ghidra.py --transport sse --mcp-host 127.0.0.1 --mcp-port 8081
 4. Start the server via **Tools > GhidraMCP > Start MCP Server**
 5. The server runs on `http://127.0.0.1:8089/` by default
 
-#### Verify It's Working
+#### Verify It Works
 ```bash
 # Quick health check
 curl http://127.0.0.1:8089/check_connection
@@ -185,6 +217,20 @@ curl http://127.0.0.1:8089/check_connection
 
 # Get version info
 curl http://127.0.0.1:8089/get_version
+```
+
+#### Example MCP client config
+
+```json
+{
+  "mcpServers": {
+    "ghidra-mcp": {
+      "command": "python3",
+      "args": ["bridge_mcp_ghidra.py"],
+      "cwd": "/path/to/ghidra-mcp"
+    }
+  }
+}
 ```
 
 ## ❓ Troubleshooting
@@ -256,7 +302,7 @@ curl http://127.0.0.1:8089/get_version
 
 ## 📊 Production Performance
 
-- **MCP Tools**: 184 tools fully implemented
+- **MCP Tools**: approximately 190 tools available through the bridge
 - **Speed**: Sub-second response for most operations
 - **Efficiency**: 93% reduction in API calls via batch operations
 - **Reliability**: Atomic transactions with all-or-nothing semantics
@@ -505,9 +551,9 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 ### Components
 
-- **bridge_mcp_ghidra.py** — Python MCP server that translates MCP protocol to HTTP calls (193 tools)
+- **bridge_mcp_ghidra.py** — Python MCP server that translates MCP protocol to HTTP calls and dynamically registers most tools from the Ghidra-side schema
 - **GhidraMCP.jar** — Ghidra plugin that exposes analysis capabilities via HTTP (176 GUI endpoints)
-- **GhidraMCPHeadlessServer** — Standalone headless server — 184 endpoints, no GUI required
+- **GhidraMCPHeadlessServer** — Standalone headless server for automation without the GUI
 - **ghidra_scripts/** — Collection of automation scripts for common tasks
 
 ## 🔧 Development
@@ -570,11 +616,11 @@ Quick examples:
 ### Project Structure
 ```
 ghidra-mcp/
-├── bridge_mcp_ghidra.py     # MCP server (Python, 193 tools)
+├── bridge_mcp_ghidra.py     # MCP server (Python bridge)
 ├── src/main/java/           # Ghidra plugin + headless server (Java)
 │   └── com/xebyte/
 │       ├── GhidraMCPPlugin.java         # GUI plugin (176 endpoints)
-│       ├── headless/                    # Headless server (184 endpoints)
+│       ├── headless/                    # Headless server implementation
 │       └── core/                        # Shared service layer (12 services)
 ├── ghidra_scripts/          # Automation scripts
 ├── tests/                   # Python unit tests + endpoint catalog
@@ -753,7 +799,7 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 | Metric | Value |
 |--------|-------|
 | **Version** | 4.3.0 |
-| **MCP Tools** | 193 fully implemented |
+| **MCP Tools** | ~190 tools available through the bridge |
 | **GUI Endpoints** | 175 (GhidraMCPPlugin) |
 | **Headless Endpoints** | 183 (GhidraMCPHeadlessServer) |
 | **Compilation** | ✅ 100% success |
